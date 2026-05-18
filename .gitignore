@@ -1,0 +1,12 @@
+node_modules/
+dist/
+build/
+.DS_Store
+*.log
+.env
+.env.local
+bun.lockb.bak
+coverage/
+.idea/
+.vscode/
+*.tsbuildinfo
