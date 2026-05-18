@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="520" viewBox="0 0 920 520" role="img" aria-label="agents-ui status screen screenshot">
+  <rect width="920" height="520" rx="8" fill="#111111"/>
+  <text x="28" y="44" fill="#67e8f9" font-family="Menlo, Consolas, monospace" font-size="20" font-weight="700">Status</text>
+  <text x="28" y="92" fill="#ffffff" font-family="Menlo, Consolas, monospace" font-size="17" font-weight="700">Settings</text>
+  <text x="52" y="122" fill="#e5e7eb" font-family="Menlo, Consolas, monospace" font-size="16">Version: 2.1.143 (Claude Code)</text>
+  <text x="52" y="150" fill="#e5e7eb" font-family="Menlo, Consolas, monospace" font-size="16">Model: opus</text>
+  <text x="28" y="198" fill="#ffffff" font-family="Menlo, Consolas, monospace" font-size="17" font-weight="700">Status</text>
+  <text x="52" y="228" fill="#e5e7eb" font-family="Menlo, Consolas, monospace" font-size="16">Session ID: session-abc123</text>
+  <text x="52" y="256" fill="#e5e7eb" font-family="Menlo, Consolas, monospace" font-size="16">Cwd: /Users/me/agents-ui</text>
+  <text x="28" y="304" fill="#ffffff" font-family="Menlo, Consolas, monospace" font-size="17" font-weight="700">Config</text>
+  <text x="52" y="334" fill="#e5e7eb" font-family="Menlo, Consolas, monospace" font-size="16">Login method: oauth</text>
+  <text x="52" y="362" fill="#e5e7eb" font-family="Menlo, Consolas, monospace" font-size="16">Organization: Acme</text>
+  <text x="52" y="390" fill="#e5e7eb" font-family="Menlo, Consolas, monospace" font-size="16">Setting sources: .claude.json, settings.json</text>
+  <text x="28" y="438" fill="#ffffff" font-family="Menlo, Consolas, monospace" font-size="17" font-weight="700">MCP servers</text>
+  <text x="52" y="468" fill="#e5e7eb" font-family="Menlo, Consolas, monospace" font-size="16">github, posthog</text>
+  <text x="28" y="500" fill="#9ca3af" font-family="Menlo, Consolas, monospace" font-size="14">Esc retour dashboard</text>
+</svg>

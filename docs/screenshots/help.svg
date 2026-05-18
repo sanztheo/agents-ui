@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="360" viewBox="0 0 920 360" role="img" aria-label="agents-ui help screen screenshot">
+  <rect width="920" height="360" rx="8" fill="#111111"/>
+  <text x="28" y="44" fill="#67e8f9" font-family="Menlo, Consolas, monospace" font-size="20" font-weight="700">Help</text>
+  <text x="28" y="88" fill="#e5e7eb" font-family="Menlo, Consolas, monospace" font-size="16">/status  Status Claude local</text>
+  <text x="28" y="118" fill="#e5e7eb" font-family="Menlo, Consolas, monospace" font-size="16">/mcp     Serveurs MCP</text>
+  <text x="28" y="148" fill="#e5e7eb" font-family="Menlo, Consolas, monospace" font-size="16">/agents  Agents locaux</text>
+  <text x="28" y="178" fill="#e5e7eb" font-family="Menlo, Consolas, monospace" font-size="16">/help    Aide</text>
+  <text x="28" y="208" fill="#e5e7eb" font-family="Menlo, Consolas, monospace" font-size="16">?        Ouvrir ou fermer cette aide</text>
+  <text x="28" y="238" fill="#e5e7eb" font-family="Menlo, Consolas, monospace" font-size="16">Enter    Ouvrir session selectionnee ou envoyer prompt</text>
+  <text x="28" y="268" fill="#e5e7eb" font-family="Menlo, Consolas, monospace" font-size="16">Tab      Inserer la completion selectionnee</text>
+  <text x="28" y="298" fill="#e5e7eb" font-family="Menlo, Consolas, monospace" font-size="16">Ctrl+X   Supprimer une session apres confirmation</text>
+  <text x="28" y="332" fill="#9ca3af" font-family="Menlo, Consolas, monospace" font-size="14">Esc retour dashboard</text>
+</svg>

@@ -34,6 +34,7 @@ export const App = ({ initialNotice = null, onAction }: AppProps) => {
 
   useInput((input, key) => {
     if (screen !== "dashboard" && key.escape) return setScreen("dashboard");
+    if (screen === "help" && input === "?") return setScreen("dashboard");
     if (pendingKill !== null) return handleKillAnswer(input);
     if (input === "?" && screen === "dashboard") return setScreen("help");
     if (input === "q" && draft.length === 0 && screen === "dashboard") onAction({ type: "exit" });
@@ -83,7 +84,7 @@ export const App = ({ initialNotice = null, onAction }: AppProps) => {
         onMetaCommand={handleMetaCommand}
         onPrompt={handlePrompt}
       />
-      <Text color="gray">haut/bas selection - tab completer - q quitter</Text>
+      <Legend />
     </Box>
   );
 
@@ -131,6 +132,12 @@ export const App = ({ initialNotice = null, onAction }: AppProps) => {
     }
   }
 };
+
+const Legend = () => (
+  <Text color="gray">
+    haut/bas selection  enter ouvrir/envoyer  tab completer  ctrl+x supprimer  ? aide  q quitter
+  </Text>
+);
 
 const ScreenFrame = ({ screen }: { screen: Screen }) => (
   <Box flexDirection="column">

@@ -1,9 +1,11 @@
 {
   "name": "agents-ui",
   "version": "0.1.0",
+  "description": "Ink TUI dashboard for native Claude Code agents jobs with rich prompt completions.",
+  "license": "MIT",
   "module": "bin/agents-ui.tsx",
   "type": "module",
-  "private": true,
+  "private": false,
   "bin": {
     "agents-ui": "./bin/agents-ui.tsx"
   },

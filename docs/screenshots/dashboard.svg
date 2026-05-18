@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="380" viewBox="0 0 920 380" role="img" aria-label="agents-ui dashboard screenshot">
+  <rect width="920" height="380" rx="8" fill="#111111"/>
+  <text x="28" y="44" fill="#67e8f9" font-family="Menlo, Consolas, monospace" font-size="20" font-weight="700">agents-ui</text>
+  <text x="28" y="86" fill="#facc15" font-family="Menlo, Consolas, monospace" font-size="17" font-weight="700">Needs input</text>
+  <text x="28" y="116" fill="#facc15" font-family="Menlo, Consolas, monospace" font-size="16">&gt; Review auth flow · Needs approval · 2 minutes ago</text>
+  <text x="28" y="164" fill="#ffffff" font-family="Menlo, Consolas, monospace" font-size="17" font-weight="700">Working</text>
+  <text x="28" y="194" fill="#ffffff" font-family="Menlo, Consolas, monospace" font-size="16">  Build agents UI · Running tests · 8 minutes ago</text>
+  <text x="28" y="242" fill="#9ca3af" font-family="Menlo, Consolas, monospace" font-size="17" font-weight="700">Completed</text>
+  <text x="28" y="272" fill="#9ca3af" font-family="Menlo, Consolas, monospace" font-size="16">  Update README · Done · about 1 hour ago</text>
+  <text x="28" y="320" fill="#22c55e" font-family="Menlo, Consolas, monospace" font-size="16">&gt; @auth</text>
+  <text x="28" y="354" fill="#9ca3af" font-family="Menlo, Consolas, monospace" font-size="14">haut/bas selection  enter ouvrir/envoyer  tab completer  ctrl+x supprimer  ? aide  q quitter</text>
+</svg>
