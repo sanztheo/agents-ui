@@ -21,7 +21,9 @@ export const JobList = ({ disabled = false, jobs, onSubmit, onKill }: JobListPro
     if (key.upArrow) setSelectedIndex((index) => previousIndex(index, flatJobs.length));
     if (key.downArrow) setSelectedIndex((index) => nextIndex(index, flatJobs.length));
     if (key.return) submitSelected(flatJobs, selectedIndex, onSubmit);
-    if (input === "\u0018") submitSelected(flatJobs, selectedIndex, onKill);
+    if (input === "\u0018" || (key.ctrl && input === "x")) {
+      submitSelected(flatJobs, selectedIndex, onKill);
+    }
   });
 
   if (jobs.length === 0) {

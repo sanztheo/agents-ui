@@ -12,6 +12,7 @@ import {
 
 type RichPromptInputProps = {
   cwd: string;
+  focus?: boolean;
   onDraftChange?: (value: string) => void;
   onMetaCommand: (command: string) => void;
   onPrompt: (prompt: string) => void;
@@ -19,6 +20,7 @@ type RichPromptInputProps = {
 
 export const RichPromptInput = ({
   cwd,
+  focus = true,
   onDraftChange,
   onMetaCommand,
   onPrompt,
@@ -30,7 +32,8 @@ export const RichPromptInput = ({
 
   useCompletionItems(cwd, active, setItems, setSelectedIndex);
   useDraft(value, onDraftChange);
-  useCompletionKeys(items, setSelectedIndex, () => {
+  useControlKeyCleanup(focus, setValue);
+  useCompletionKeys(focus, items, setSelectedIndex, () => {
     insertSelection(items, selectedIndex, setValue);
   });
 
@@ -38,7 +41,7 @@ export const RichPromptInput = ({
     <Box flexDirection="column">
       <Box>
         <Text color="green">{"> "}</Text>
-        <TextInput value={value} onChange={setValue} onSubmit={submit} />
+        <TextInput focus={focus} value={value} onChange={setValue} onSubmit={submit} />
       </Box>
       <CompletionDropdown items={items} selectedIndex={selectedIndex} />
     </Box>
@@ -101,6 +104,7 @@ const useDraft = (value: string, onDraftChange?: (value: string) => void) => {
 };
 
 const useCompletionKeys = (
+  focus: boolean,
   items: CompletionItem[],
   setSelectedIndex: (updater: (index: number) => number) => void,
   onPick: () => void,
@@ -110,7 +114,14 @@ const useCompletionKeys = (
     if (key.upArrow) setSelectedIndex((index) => previousIndex(index, items.length));
     if (key.downArrow) setSelectedIndex((index) => nextIndex(index, items.length));
     if (key.tab) onPick();
-  });
+  }, { isActive: focus });
+};
+
+const useControlKeyCleanup = (focus: boolean, setValue: (updater: (value: string) => string) => void) => {
+  useInput((input, key) => {
+    if (!key.ctrl || input !== "x") return;
+    setTimeout(() => setValue((value) => removeTrailingControlText(value, input)), 0);
+  }, { isActive: focus });
 };
 
 const loadItems = async (cwd: string, active: ReturnType<typeof getActiveCompletion>) => {
@@ -147,3 +158,6 @@ const submitValue = (
 const previousIndex = (index: number, total: number) => (index + total - 1) % total;
 
 const nextIndex = (index: number, total: number) => (index + 1) % total;
+
+const removeTrailingControlText = (value: string, input: string) =>
+  value.endsWith(input) ? value.slice(0, -input.length) : value;
