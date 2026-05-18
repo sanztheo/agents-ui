@@ -5,17 +5,19 @@ import { groupJobs } from "../lib/jobs-parser";
 import type { JobGroup, NativeJob } from "../types";
 
 type JobListProps = {
+  disabled?: boolean;
   jobs: NativeJob[];
   onSubmit?: (job: NativeJob) => void;
   onKill?: (job: NativeJob) => void;
 };
 
-export const JobList = ({ jobs, onSubmit, onKill }: JobListProps) => {
+export const JobList = ({ disabled = false, jobs, onSubmit, onKill }: JobListProps) => {
   const groups = useMemo(() => groupJobs(jobs), [jobs]);
   const flatJobs = useMemo(() => groups.flatMap((group) => group.jobs), [groups]);
   const [selectedIndex, setSelectedIndex] = useState(0);
 
   useInput((input, key) => {
+    if (disabled) return;
     if (key.upArrow) setSelectedIndex((index) => previousIndex(index, flatJobs.length));
     if (key.downArrow) setSelectedIndex((index) => nextIndex(index, flatJobs.length));
     if (key.return) submitSelected(flatJobs, selectedIndex, onSubmit);
