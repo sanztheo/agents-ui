@@ -5,6 +5,10 @@ import { RichPromptInput } from "./components/RichPromptInput";
 import { removeJobFolder } from "./lib/claude-spawn";
 import { getJobsRoot } from "./lib/paths";
 import { watchJobs, type JobsWatcher } from "./lib/jobs-watcher";
+import { AgentsScreen } from "./screens/AgentsScreen";
+import { HelpScreen } from "./screens/HelpScreen";
+import { McpScreen } from "./screens/McpScreen";
+import { StatusScreen } from "./screens/StatusScreen";
 import type { NativeJob } from "./types";
 
 export type DashboardAction =
@@ -17,6 +21,8 @@ type AppProps = {
   onAction: (action: DashboardAction) => void;
 };
 
+type Screen = "dashboard" | "status" | "mcp" | "agents" | "help";
+
 export const App = ({ initialNotice = null, onAction }: AppProps) => {
   const [jobs, setJobs] = useState<NativeJob[]>([]);
   const [error, setError] = useState<string | null>(null);
@@ -24,10 +30,13 @@ export const App = ({ initialNotice = null, onAction }: AppProps) => {
   const [notice, setNotice] = useState<string | null>(initialNotice);
   const [pendingKill, setPendingKill] = useState<NativeJob | null>(null);
   const [busy, setBusy] = useState(false);
+  const [screen, setScreen] = useState<Screen>("dashboard");
 
-  useInput((input) => {
+  useInput((input, key) => {
+    if (screen !== "dashboard" && key.escape) return setScreen("dashboard");
     if (pendingKill !== null) return handleKillAnswer(input);
-    if (input === "q" && draft.length === 0) onAction({ type: "exit" });
+    if (input === "?" && screen === "dashboard") return setScreen("help");
+    if (input === "q" && draft.length === 0 && screen === "dashboard") onAction({ type: "exit" });
   });
 
   useEffect(() => {
@@ -47,6 +56,8 @@ export const App = ({ initialNotice = null, onAction }: AppProps) => {
       void current?.close();
     };
   }, []);
+
+  if (screen !== "dashboard") return <ScreenFrame screen={screen} />;
 
   return (
     <Box flexDirection="column">
@@ -69,7 +80,7 @@ export const App = ({ initialNotice = null, onAction }: AppProps) => {
         cwd={process.cwd()}
         focus={!busy && pendingKill === null}
         onDraftChange={setDraft}
-        onMetaCommand={(command) => setNotice(`Commande locale: ${command}`)}
+        onMetaCommand={handleMetaCommand}
         onPrompt={handlePrompt}
       />
       <Text color="gray">haut/bas selection - tab completer - q quitter</Text>
@@ -86,6 +97,12 @@ export const App = ({ initialNotice = null, onAction }: AppProps) => {
 
   function handlePrompt(prompt: string) {
     onAction({ type: "prompt", prompt, label: "Nouvelle session" });
+  }
+
+  function handleMetaCommand(command: string) {
+    const nextScreen = metaScreen(command);
+    if (nextScreen === null) return setNotice(`Commande inconnue: ${command}`);
+    setScreen(nextScreen);
   }
 
   async function handleKillAnswer(input: string) {
@@ -113,6 +130,24 @@ export const App = ({ initialNotice = null, onAction }: AppProps) => {
       setBusy(false);
     }
   }
+};
+
+const ScreenFrame = ({ screen }: { screen: Screen }) => (
+  <Box flexDirection="column">
+    {screen === "status" ? <StatusScreen cwd={process.cwd()} /> : null}
+    {screen === "mcp" ? <McpScreen /> : null}
+    {screen === "agents" ? <AgentsScreen /> : null}
+    {screen === "help" ? <HelpScreen /> : null}
+    <Text color="gray">Esc retour dashboard</Text>
+  </Box>
+);
+
+const metaScreen = (command: string): Screen | null => {
+  if (command === "/status") return "status";
+  if (command === "/mcp") return "mcp";
+  if (command === "/agents") return "agents";
+  if (command === "/help") return "help";
+  return null;
 };
 
 const KillPrompt = ({ job }: { job: NativeJob }) => (

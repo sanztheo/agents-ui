@@ -48,6 +48,10 @@ export const RichPromptInput = ({
   );
 
   function submit(submitted: string) {
+    if (shouldSubmitSelection(submitted, items[selectedIndex])) {
+      return submitValue(items[selectedIndex]?.value ?? submitted, onMetaCommand, onPrompt, setValue);
+    }
+
     if (shouldInsert(submitted, items[selectedIndex])) {
       return insertSelection(items, selectedIndex, setValue);
     }
@@ -141,6 +145,9 @@ const insertSelection = (
 
 const shouldInsert = (submitted: string, selected?: CompletionItem) =>
   selected !== undefined && submitted.trim() !== selected.value;
+
+const shouldSubmitSelection = (submitted: string, selected?: CompletionItem) =>
+  selected?.kind === "command" && submitted.trim() !== selected.value;
 
 const submitValue = (
   submitted: string,
