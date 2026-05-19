@@ -22,7 +22,7 @@ bun run dev
 
 - `haut/bas` selects a session.
 - `Enter` on a session runs `claude --resume <sessionId>` with full TTY handoff.
-- Type a prompt and press `Enter` to run `claude -w <prompt>` in foreground.
+- Type a prompt and press `Enter` to run `claude <prompt>` in foreground.
 - Inside that Claude session, run `/bg` manually if you want to background it.
 - `@file` opens fuzzy file completion and inserts an absolute path.
 - `/status`, `/mcp`, `/agents`, `/help` run locally from the parent dashboard.

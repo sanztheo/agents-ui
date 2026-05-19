@@ -16,6 +16,8 @@ type RichPromptInputProps = {
   onDraftChange?: (value: string) => void;
   onMetaCommand: (command: string) => void;
   onPrompt: (prompt: string) => void;
+  placeholder?: string;
+  width?: number;
 };
 
 export const RichPromptInput = ({
@@ -24,6 +26,8 @@ export const RichPromptInput = ({
   onDraftChange,
   onMetaCommand,
   onPrompt,
+  placeholder = "",
+  width = 80,
 }: RichPromptInputProps) => {
   const [value, setValue] = useState("");
   const [items, setItems] = useState<CompletionItem[]>([]);
@@ -39,11 +43,18 @@ export const RichPromptInput = ({
 
   return (
     <Box flexDirection="column">
-      <Box>
-        <Text color="green">{"> "}</Text>
-        <TextInput focus={focus} value={value} onChange={setValue} onSubmit={submit} />
-      </Box>
       <CompletionDropdown items={items} selectedIndex={selectedIndex} />
+      <Divider width={width} />
+      <Box minHeight={1}>
+        <Text color="green">{"> "}</Text>
+        <TextInput
+          focus={focus}
+          placeholder={placeholder}
+          value={value}
+          onChange={setValue}
+          onSubmit={submit}
+        />
+      </Box>
     </Box>
   );
 
@@ -59,6 +70,10 @@ export const RichPromptInput = ({
     return submitValue(submitted, onMetaCommand, onPrompt, setValue);
   }
 };
+
+const Divider = ({ width }: { width: number }) => (
+  <Text color="gray">{"─".repeat(Math.max(1, width))}</Text>
+);
 
 const CompletionDropdown = ({
   items,

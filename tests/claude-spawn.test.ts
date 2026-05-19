@@ -3,10 +3,14 @@ import { existsSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { describe, expect, test } from "bun:test";
-import { removeJobFolder } from "../src/lib/claude-spawn";
+import { buildPromptArgs, removeJobFolder } from "../src/lib/claude-spawn";
 import { readJobState } from "../src/lib/jobs-parser";
 
 describe("claude-spawn", () => {
+  test("starts a prompt without worktree flags", () => {
+    expect(buildPromptArgs("hello")).toEqual(["hello"]);
+  });
+
   test("removes a native job folder for controlled kill", async () => {
     const root = await mkdtemp(join(tmpdir(), "agents-ui-kill-"));
     const statePath = await writeJob(root, "abc123");

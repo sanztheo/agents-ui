@@ -1,12 +1,16 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="920" height="380" viewBox="0 0 920 380" role="img" aria-label="agents-ui dashboard screenshot">
-  <rect width="920" height="380" rx="8" fill="#111111"/>
-  <text x="28" y="44" fill="#67e8f9" font-family="Menlo, Consolas, monospace" font-size="20" font-weight="700">agents-ui</text>
-  <text x="28" y="86" fill="#facc15" font-family="Menlo, Consolas, monospace" font-size="17" font-weight="700">Needs input</text>
-  <text x="28" y="116" fill="#facc15" font-family="Menlo, Consolas, monospace" font-size="16">&gt; Review auth flow · Needs approval · 2 minutes ago</text>
-  <text x="28" y="164" fill="#ffffff" font-family="Menlo, Consolas, monospace" font-size="17" font-weight="700">Working</text>
-  <text x="28" y="194" fill="#ffffff" font-family="Menlo, Consolas, monospace" font-size="16">  Build agents UI · Running tests · 8 minutes ago</text>
-  <text x="28" y="242" fill="#9ca3af" font-family="Menlo, Consolas, monospace" font-size="17" font-weight="700">Completed</text>
-  <text x="28" y="272" fill="#9ca3af" font-family="Menlo, Consolas, monospace" font-size="16">  Update README · Done · about 1 hour ago</text>
-  <text x="28" y="320" fill="#22c55e" font-family="Menlo, Consolas, monospace" font-size="16">&gt; @auth</text>
-  <text x="28" y="354" fill="#9ca3af" font-family="Menlo, Consolas, monospace" font-size="14">haut/bas selection  enter ouvrir/envoyer  tab completer  ctrl+x supprimer  ? aide  q quitter</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="520" viewBox="0 0 920 520" role="img" aria-label="agents-ui dashboard screenshot">
+  <rect width="920" height="520" rx="8" fill="#111827"/>
+  <text x="44" y="54" fill="#f97316" font-family="Menlo, Consolas, monospace" font-size="18">█████</text>
+  <text x="44" y="82" fill="#f97316" font-family="Menlo, Consolas, monospace" font-size="18">█ █ █</text>
+  <text x="55" y="110" fill="#f97316" font-family="Menlo, Consolas, monospace" font-size="18">█ █</text>
+  <text x="150" y="56" fill="#f9fafb" font-family="Menlo, Consolas, monospace" font-size="20" font-weight="700">Claude Code v2.1.143</text>
+  <text x="150" y="84" fill="#9ca3af" font-family="Menlo, Consolas, monospace" font-size="17">Opus 4.7 · ~/Desktop/agents-ui</text>
+  <text x="150" y="112" fill="#9ca3af" font-family="Menlo, Consolas, monospace" font-size="17">0 awaiting input · 0 working · 0 completed</text>
+  <text x="44" y="190" fill="#9ca3af" font-family="Menlo, Consolas, monospace" font-size="17">Type a task below to start a Claude session.</text>
+  <text x="44" y="220" fill="#9ca3af" font-family="Menlo, Consolas, monospace" font-size="17">Run /bg inside Claude if you want it to continue in the background.</text>
+  <text x="44" y="274" fill="#9ca3af" font-family="Menlo, Consolas, monospace" font-size="17">Try: paste a PR URL · investigate why auth is flaky · address review comments</text>
+  <line x1="0" y1="430" x2="920" y2="430" stroke="#6b7280" stroke-width="1"/>
+  <text x="44" y="462" fill="#22c55e" font-family="Menlo, Consolas, monospace" font-size="17">&gt; start a task in Claude</text>
+  <line x1="0" y1="482" x2="920" y2="482" stroke="#6b7280" stroke-width="1"/>
+  <text x="44" y="508" fill="#9ca3af" font-family="Menlo, Consolas, monospace" font-size="15">? for shortcuts · enter open/send · tab complete · ctrl+x delete · q quit</text>
 </svg>

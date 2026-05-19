@@ -8,7 +8,9 @@ type ClaudeDashboardAction = Exclude<DashboardAction, { type: "exit" }>;
 async function renderDashboard(initialNotice: string | null) {
   let instance: Instance | null = null;
   const action = new Promise<DashboardAction>((resolve) => {
-    instance = render(<App initialNotice={initialNotice} onAction={resolve} />);
+    instance = render(<App initialNotice={initialNotice} onAction={resolve} />, {
+      alternateScreen: true,
+    });
   });
   const result = await action;
   await unmountDashboard(instance);

@@ -69,8 +69,12 @@ const readSettings = async (claudeDir: string) => ({
 });
 
 const readClaudeVersion = async () => {
-  const result = await execa("claude", ["--version"], { reject: false });
-  return result.stdout || result.stderr || "unknown";
+  try {
+    const result = await execa("claude", ["--version"], { reject: false });
+    return result.stdout || result.stderr || "unknown";
+  } catch {
+    return "unknown";
+  }
 };
 
 const settingSources = async (claudeDir: string) => {

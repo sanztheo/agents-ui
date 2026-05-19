@@ -9,9 +9,13 @@ export type ClaudeRunResult = {
 };
 
 export const resumeClaudeSession = async (sessionId: string) =>
-  runClaude(["--resume", sessionId]);
+  runClaude(buildResumeArgs(sessionId));
 
-export const startClaudeWork = async (prompt: string) => runClaude(["-w", prompt]);
+export const startClaudeWork = async (prompt: string) => runClaude(buildPromptArgs(prompt));
+
+export const buildResumeArgs = (sessionId: string) => ["--resume", sessionId];
+
+export const buildPromptArgs = (prompt: string) => [prompt];
 
 export const removeJobFolder = async (job: NativeJob) => {
   await rm(dirname(job.path), { recursive: true, force: true });
