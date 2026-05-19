@@ -1,4 +1,5 @@
 import chokidar, { type FSWatcher } from "chokidar";
+import { mkdir } from "node:fs/promises";
 import { join } from "node:path";
 import { readJobs } from "./jobs-parser";
 import type { NativeJob } from "../types";
@@ -14,6 +15,7 @@ export const watchJobs = async (
   jobsRoot: string,
   onSnapshot: JobsSnapshotHandler,
 ): Promise<JobsWatcher> => {
+  await mkdir(jobsRoot, { recursive: true });
   const watcher = chokidar.watch(jobsRoot, {
     depth: 2,
     ignoreInitial: true,

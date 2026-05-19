@@ -3,12 +3,23 @@ import { existsSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { describe, expect, test } from "bun:test";
-import { buildPromptArgs, removeJobFolder } from "../src/lib/claude-spawn";
+import { buildBackgroundArgs, buildPromptArgs, removeJobFolder } from "../src/lib/claude-spawn";
 import { readJobState } from "../src/lib/jobs-parser";
 
 describe("claude-spawn", () => {
   test("starts a prompt without worktree flags", () => {
     expect(buildPromptArgs("hello")).toEqual(["hello"]);
+  });
+
+  test("background jobs use non-interactive persistent sessions", () => {
+    expect(buildBackgroundArgs("00000000-0000-4000-8000-000000000000", "hello", "hello")).toEqual([
+      "--print",
+      "--session-id",
+      "00000000-0000-4000-8000-000000000000",
+      "--name",
+      "hello",
+      "hello",
+    ]);
   });
 
   test("removes a native job folder for controlled kill", async () => {

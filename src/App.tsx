@@ -2,7 +2,7 @@ import { Box, Text, useInput, useStdout } from "ink";
 import { useEffect, useState } from "react";
 import { JobList } from "./components/JobList";
 import { RichPromptInput } from "./components/RichPromptInput";
-import { removeJobFolder } from "./lib/claude-spawn";
+import { removeJobFolder, startClaudeWork } from "./lib/claude-spawn";
 import { getStatusInfo, type StatusInfo } from "./lib/meta-info";
 import { getJobsRoot } from "./lib/paths";
 import { watchJobs, type JobsWatcher } from "./lib/jobs-watcher";
@@ -14,8 +14,7 @@ import type { NativeJob } from "./types";
 
 export type DashboardAction =
   | { type: "exit" }
-  | { type: "resume"; sessionId: string; label: string }
-  | { type: "prompt"; prompt: string; label: string };
+  | { type: "resume"; sessionId: string; label: string };
 
 type AppProps = {
   initialNotice?: string | null;
@@ -91,7 +90,7 @@ export const App = ({ initialNotice = null, onAction }: AppProps) => {
         onDraftChange={setDraft}
         onMetaCommand={handleMetaCommand}
         onPrompt={handlePrompt}
-        placeholder="start a task in Claude"
+        placeholder="start a task in the background"
         width={width}
       />
       <Divider width={width} />
@@ -107,8 +106,12 @@ export const App = ({ initialNotice = null, onAction }: AppProps) => {
     });
   }
 
-  function handlePrompt(prompt: string) {
-    onAction({ type: "prompt", prompt, label: "Nouvelle session" });
+  async function handlePrompt(prompt: string) {
+    await runAppAction("Creation session", async () => {
+      const job = await startClaudeWork(prompt, process.cwd());
+      setJobs((currentJobs) => upsertJob(currentJobs, job));
+      setNotice(`Session creee: ${job.name}`);
+    });
   }
 
   function handleMetaCommand(command: string) {
@@ -189,8 +192,8 @@ const DashboardBody = ({
 
 const EmptyState = () => (
   <Box flexDirection="column" marginTop={2}>
-    <Text color="gray">Type a task below to start a Claude session.</Text>
-    <Text color="gray">Run /bg inside Claude if you want it to continue in the background.</Text>
+    <Text color="gray">Type a task below to start a background session.</Text>
+    <Text color="gray">It keeps running even after you close this terminal.</Text>
     <Box marginTop={1}>
       <Text color="gray">Try: paste a PR URL · investigate why auth is flaky · address review comments</Text>
     </Box>
@@ -262,6 +265,11 @@ const countsLine = (jobs: NativeJob[]) =>
 
 const countState = (jobs: NativeJob[], state: NativeJob["state"]) =>
   jobs.filter((job) => job.state === state).length;
+
+const upsertJob = (jobs: NativeJob[], job: NativeJob) => [
+  job,
+  ...jobs.filter((currentJob) => currentJob.id !== job.id),
+];
 
 const startWatcher = async (
   setJobs: (jobs: NativeJob[]) => void,

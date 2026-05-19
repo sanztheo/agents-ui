@@ -6,8 +6,8 @@
   <text x="28" y="148" fill="#e5e7eb" font-family="Menlo, Consolas, monospace" font-size="16">/agents  Agents locaux</text>
   <text x="28" y="178" fill="#e5e7eb" font-family="Menlo, Consolas, monospace" font-size="16">/help    Aide</text>
   <text x="28" y="208" fill="#e5e7eb" font-family="Menlo, Consolas, monospace" font-size="16">?        Ouvrir ou fermer cette aide</text>
-  <text x="28" y="238" fill="#e5e7eb" font-family="Menlo, Consolas, monospace" font-size="16">Enter    Ouvrir session selectionnee ou lancer claude prompt</text>
-  <text x="28" y="268" fill="#e5e7eb" font-family="Menlo, Consolas, monospace" font-size="16">/bg      A lancer dans Claude pour backgrouder une session foreground</text>
+  <text x="28" y="238" fill="#e5e7eb" font-family="Menlo, Consolas, monospace" font-size="16">Enter    Creer une tache ou ouvrir la session selectionnee</text>
+  <text x="28" y="268" fill="#e5e7eb" font-family="Menlo, Consolas, monospace" font-size="16">Retour   Quitter Claude pour revenir au dashboard apres resume</text>
   <text x="28" y="298" fill="#e5e7eb" font-family="Menlo, Consolas, monospace" font-size="16">Tab      Inserer la completion selectionnee</text>
   <text x="28" y="328" fill="#e5e7eb" font-family="Menlo, Consolas, monospace" font-size="16">Ctrl+X   Supprimer une session apres confirmation</text>
   <text x="28" y="352" fill="#9ca3af" font-family="Menlo, Consolas, monospace" font-size="14">Esc retour dashboard</text>

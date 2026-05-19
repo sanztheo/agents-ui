@@ -22,8 +22,8 @@ bun run dev
 
 - `haut/bas` selects a session.
 - `Enter` on a session runs `claude --resume <sessionId>` with full TTY handoff.
-- Type a prompt and press `Enter` to run `claude <prompt>` in foreground.
-- Inside that Claude session, run `/bg` manually if you want to background it.
+- Type a prompt and press `Enter` to create a background job and stay in the dashboard.
+- `Enter` on an existing job resumes it with full TTY handoff, then returns here when Claude exits.
 - `@file` opens fuzzy file completion and inserts an absolute path.
 - `/status`, `/mcp`, `/agents`, `/help` run locally from the parent dashboard.
 - `Ctrl+X` asks for confirmation, then removes the selected native job folder.
@@ -54,7 +54,7 @@ Observed states are rendered like the native dashboard:
 - `working` -> `Working`
 - `idle` -> `Completed`
 
-Session handoff is delegated to the installed `claude` binary. There is no custom REPL implementation.
+Background jobs are launched through the installed `claude` binary in non-interactive persistent mode. Session handoff is delegated to `claude --resume`. There is no custom REPL implementation.
 
 ## Screenshots
 

@@ -1,7 +1,7 @@
 #!/usr/bin/env bun
 import { render, type Instance } from "ink";
 import { App, type DashboardAction } from "../src/App";
-import { resumeClaudeSession, startClaudeWork } from "../src/lib/claude-spawn";
+import { resumeClaudeSession } from "../src/lib/claude-spawn";
 
 type ClaudeDashboardAction = Exclude<DashboardAction, { type: "exit" }>;
 
@@ -34,8 +34,7 @@ async function runAction(action: ClaudeDashboardAction) {
 }
 
 function runClaudeAction(action: ClaudeDashboardAction) {
-  if (action.type === "resume") return resumeClaudeSession(action.sessionId);
-  return startClaudeWork(action.prompt);
+  return resumeClaudeSession(action.sessionId);
 }
 
 const errorMessage = (error: unknown) =>
